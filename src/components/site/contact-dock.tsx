@@ -55,7 +55,7 @@ export function ContactDock() {
   }
 
   return (
-    <div className="fixed right-3 bottom-3 z-30 flex flex-col items-end gap-2 sm:right-5 sm:bottom-5">
+    <div className="fixed right-3 bottom-28 z-30 flex flex-col items-end gap-2 sm:right-5 sm:bottom-24">
       {open ? (
         <form onSubmit={(event) => void submit(event)} className="mb-1 w-[min(100vw-1.5rem,22rem)] rounded-3xl border border-[#d0dcf0] bg-white p-4 shadow-xl">
           <div className="flex items-start justify-between gap-3">
