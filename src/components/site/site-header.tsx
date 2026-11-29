@@ -76,12 +76,7 @@ export function SiteHeader() {
                     {item.label}
                   </Link>
                 ))}
-                <Link href="/dang-nhap" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-semibold text-[#153565] hover:bg-[#f4f8fb]">
-                  Đăng nhập
-                </Link>
-                <Link href="/admin" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-semibold text-[#ff792f] hover:bg-[#fff3ef]">
-                  Quản trị
-                </Link>
+                <p className="px-3 pt-2 text-xs text-[#5a6173]">Tài khoản nằm ở nút góc phải thanh menu.</p>
                 <p className="mt-4 px-3 text-xs font-semibold tracking-wide text-[#5a6173] uppercase">Theo lớp</p>
                 {GRADES.map((grade) => (
                   <Link

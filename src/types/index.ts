@@ -156,6 +156,17 @@ export interface PublicAccount {
   role: "student" | "admin";
 }
 
+export interface VisitorMessage {
+  id: string;
+  hoTen: string;
+  lienHe: string;
+  noiDung: string;
+  createdAt: string;
+  handled: boolean;
+  /** Dùng giới hạn gửi, không hiện cho quản trị. */
+  rateKey?: string;
+}
+
 export interface CourseRegistration {
   id: string;
   userId: string;

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { submitNetlifyForm } from "@/lib/netlify-form";
 import type { PublicAccount } from "@/types";
 
 export function EnrollForm({ courseTitle }: { courseTitle: string }) {
@@ -68,20 +69,7 @@ export function EnrollForm({ courseTitle }: { courseTitle: string }) {
       setError(data.error ?? "Không gửi được.");
       return;
     }
-    const encoded = new URLSearchParams({
-      "form-name": "dang-ky-khoa-hoc",
-      hoTen,
-      dienThoai,
-      email,
-      lopTruong,
-      khoaHoc: courseTitle,
-      ghiChu,
-    });
-    await fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: encoded.toString(),
-    }).catch(() => undefined);
+    await submitNetlifyForm("dang-ky-khoa-hoc", { hoTen, dienThoai, email, lopTruong, khoaHoc: courseTitle, ghiChu });
     setDone(true);
   }
 

@@ -65,8 +65,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         setError(data.error || data.errorMessage || `Không thực hiện được (mã ${response.status}).`);
         return;
       }
-      router.push(next);
+      window.dispatchEvent(new Event("ontoan-auth"));
       router.refresh();
+      router.push(next);
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : "";
       setError(message ? `Không gửi được yêu cầu. ${message}` : "Không gửi được yêu cầu. Hãy thử lại.");

@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ContactDock } from "@/components/site/contact-dock";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL, SHARE_IMAGE, organizationJsonLd } from "@/lib/seo";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <SiteFooter />
+        <ContactDock />
       </body>
     </html>
   );

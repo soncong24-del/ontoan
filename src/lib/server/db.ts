@@ -1,7 +1,7 @@
 import { randomBytes } from "crypto";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
-import type { CourseRegistration, Quiz, QuizAttempt } from "@/types";
+import type { CourseRegistration, Quiz, QuizAttempt, VisitorMessage } from "@/types";
 
 export interface AccountRecord {
   id: string;
@@ -30,6 +30,7 @@ interface DatabaseShape {
   users: AccountRecord[];
   attempts: StoredAttempt[];
   registrations: CourseRegistration[];
+  messages: VisitorMessage[];
   exams: StoredExam[];
 }
 
@@ -38,8 +39,21 @@ const EMPTY = (): DatabaseShape => ({
   users: [],
   attempts: [],
   registrations: [],
+  messages: [],
   exams: [],
 });
+
+function normalize(parsed: Partial<DatabaseShape>): DatabaseShape {
+  return {
+    ...EMPTY(),
+    ...parsed,
+    users: parsed.users ?? [],
+    attempts: parsed.attempts ?? [],
+    registrations: parsed.registrations ?? [],
+    messages: parsed.messages ?? [],
+    exams: parsed.exams ?? [],
+  };
+}
 
 const FILE = path.join(process.cwd(), ".data", "db.json");
 
@@ -114,7 +128,7 @@ async function openStore(name: string) {
 
 async function readRaw(): Promise<DatabaseShape> {
   if (inBuild()) {
-    return { secret: "build", users: [], attempts: [], registrations: [], exams: [] };
+    return { secret: "build", users: [], attempts: [], registrations: [], messages: [], exams: [] };
   }
   if (blobsEnabled()) {
     const store = await openStore("ontoan");
@@ -124,11 +138,11 @@ async function readRaw(): Promise<DatabaseShape> {
       await store.set("db", JSON.stringify(created));
       return created;
     }
-    return { ...EMPTY(), ...(JSON.parse(text) as DatabaseShape) };
+    return normalize(JSON.parse(text) as Partial<DatabaseShape>);
   }
   try {
     const text = await readFile(FILE, "utf8");
-    return { ...EMPTY(), ...(JSON.parse(text) as DatabaseShape) };
+    return normalize(JSON.parse(text) as Partial<DatabaseShape>);
   } catch {
     const created = EMPTY();
     await mkdir(path.dirname(FILE), { recursive: true });

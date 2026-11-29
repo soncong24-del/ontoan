@@ -25,6 +25,9 @@ export default async function AdminHomePage() {
           </p>
         </div>
         <div className="flex gap-3">
+          <Link href="/admin/tin-nhan" className="text-sm font-semibold text-[#1482c0]">
+            Tin nhắn
+          </Link>
           <Link href="/admin/dang-ky" className="text-sm font-semibold text-[#1482c0]">
             Hồ sơ khóa học
           </Link>

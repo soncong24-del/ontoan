@@ -110,16 +110,14 @@ Gắn vào `videoUrl` của cả đề, hoặc `videoUrl` của từng câu. Đ�
 
 ## Đăng ký khóa học và email
 
-Học sinh đã đăng nhập mở một khóa tại `/khoa-hoc` và gửi họ tên, số điện thoại, email, lớp/trường, khóa học, ghi chú. Hồ sơ được lưu trên site.
+Học sinh đã đăng nhập mở một khóa tại `/khoa-hoc` và gửi họ tên, số điện thoại, email, lớp/trường, khóa học, ghi chú. Hồ sơ được lưu trên site và hiện ở `/admin/dang-ky`. Khách không đăng nhập có thể nhắn từ nút **Nhắn**; tin nằm ở `/admin/tin-nhan`.
 
-Để email tới **soncong24@gmail.com** mỗi khi có hồ sơ mới:
+Hai form Netlify (`dang-ky-khoa-hoc` và `lien-he-nhanh`) được khai báo trong `public/__forms.html`. Email không bật được từ code. Với từng form:
 
 1. Netlify → site `ontoan-vn` → **Forms**.
-2. Chọn form `dang-ky-khoa-hoc`.
+2. Chọn form.
 3. **Form notifications** → **Add notification** → **Email notification**.
 4. Điền `soncong24@gmail.com` và lưu.
-
-Form được khai báo trong `public/netlify-forms.html` để Netlify nhận diện lúc deploy.
 
 ## Đưa lên GitHub và Netlify, rồi trỏ ontoan.vn
 
