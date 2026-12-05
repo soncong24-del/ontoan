@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Flag } from "lucide-react";
 import { QuestionBoundary } from "@/components/quiz/question-boundary";
@@ -14,6 +15,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+const PdfViewer = dynamic(() => import("@/components/media/pdf-viewer").then((mod) => mod.PdfViewer), { ssr: false });
 import { Input } from "@/components/ui/input";
 import { formatClock, pluralMinutes } from "@/lib/format";
 import { gradeQuiz } from "@/lib/grading";
@@ -225,6 +228,7 @@ export function QuizExperience({ quiz }: { quiz: Quiz }) {
             Không thấy lần làm này trên máy bạn. Hãy làm đề mới.
           </p>
         ) : null}
+        {quiz.pdfUrl ? <PdfViewer url={quiz.pdfUrl} title={quiz.title} /> : null}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Button className="bg-[#ff792f] text-white hover:bg-[#e56a24]" onClick={() => start("timed")}>
             Làm bài có tính giờ

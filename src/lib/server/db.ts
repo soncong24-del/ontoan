@@ -1,6 +1,8 @@
 import { randomBytes } from "crypto";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
+import type { StudyGuide } from "@/data/guides/toan9-hk1";
+import type { SlideLesson } from "@/data/slides/catalog";
 import type { CourseRegistration, Quiz, QuizAttempt, VisitorMessage } from "@/types";
 
 export interface AccountRecord {
@@ -25,6 +27,20 @@ export interface StoredExam {
   updatedAt: string;
 }
 
+export interface StoredSlideLesson {
+  lesson: SlideLesson;
+  published: boolean;
+  hidden: boolean;
+  updatedAt: string;
+}
+
+export interface StoredGuide {
+  guide: StudyGuide;
+  published: boolean;
+  hidden: boolean;
+  updatedAt: string;
+}
+
 interface DatabaseShape {
   secret: string;
   users: AccountRecord[];
@@ -32,6 +48,8 @@ interface DatabaseShape {
   registrations: CourseRegistration[];
   messages: VisitorMessage[];
   exams: StoredExam[];
+  slides: StoredSlideLesson[];
+  guides: StoredGuide[];
 }
 
 const EMPTY = (): DatabaseShape => ({
@@ -41,6 +59,8 @@ const EMPTY = (): DatabaseShape => ({
   registrations: [],
   messages: [],
   exams: [],
+  slides: [],
+  guides: [],
 });
 
 function normalize(parsed: Partial<DatabaseShape>): DatabaseShape {
@@ -52,6 +72,8 @@ function normalize(parsed: Partial<DatabaseShape>): DatabaseShape {
     registrations: parsed.registrations ?? [],
     messages: parsed.messages ?? [],
     exams: parsed.exams ?? [],
+    slides: parsed.slides ?? [],
+    guides: parsed.guides ?? [],
   };
 }
 
@@ -128,7 +150,7 @@ async function openStore(name: string) {
 
 async function readRaw(): Promise<DatabaseShape> {
   if (inBuild()) {
-    return { secret: "build", users: [], attempts: [], registrations: [], messages: [], exams: [] };
+    return { secret: "build", users: [], attempts: [], registrations: [], messages: [], exams: [], slides: [], guides: [] };
   }
   if (blobsEnabled()) {
     const store = await openStore("ontoan");

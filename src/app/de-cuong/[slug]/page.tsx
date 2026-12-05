@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { GuideView } from "@/components/guide/guide-view";
 import { Breadcrumbs, Shell } from "@/components/site/shell";
-import { getStudyGuide, getStudyGuides } from "@/data/guides/toan9-hk1";
+import { getStudyGuides } from "@/data/guides/toan9-hk1";
+import { getPublicGuide } from "@/lib/server/content";
 import { fitDescription, fitTitle, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return getStudyGuides().map((guide) => ({ slug: guide.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await connection();
   const { slug } = await params;
-  const guide = getStudyGuide(slug);
+  const guide = await getPublicGuide(slug);
   if (!guide) return { title: "Không thấy đề cương" };
   return pageMeta({
     title: fitTitle(guide.title),
@@ -28,8 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function GuidePage({ params }: Props) {
+  await connection();
   const { slug } = await params;
-  const guide = getStudyGuide(slug);
+  const guide = await getPublicGuide(slug);
   if (!guide) notFound();
   return (
     <Shell>

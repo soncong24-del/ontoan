@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { SlidePlayer } from "@/components/slides/slide-player";
 import { Breadcrumbs, Shell } from "@/components/site/shell";
-import { getSlideLesson, getSlideLessons, topicsForGrade } from "@/data/slides/catalog";
+import { getSlideLessons, topicsForGrade } from "@/data/slides/catalog";
+import { getPublicSlideLesson, listPublicSlideLessons } from "@/lib/server/content";
 import { fitDescription, fitTitle, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return getSlideLessons().map((lesson) => ({ slug: lesson.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await connection();
   const { slug } = await params;
-  const lesson = getSlideLesson(slug);
+  const lesson = await getPublicSlideLesson(slug);
   if (!lesson) return { title: "Không thấy bài giảng" };
   return pageMeta({
     title: fitTitle(`${lesson.title} Toán ${lesson.grade}`),
@@ -24,10 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SlideLessonPage({ params }: Props) {
+  await connection();
   const { slug } = await params;
-  const lesson = getSlideLesson(slug);
+  const lesson = await getPublicSlideLesson(slug);
   if (!lesson) notFound();
-  const siblings = topicsForGrade(lesson.grade).find((topic) => topic.title === lesson.topic)?.items ?? [];
+  const siblings = topicsForGrade(lesson.grade, await listPublicSlideLessons()).find((topic) => topic.title === lesson.topic)?.items ?? [];
   return (
     <Shell>
       <Breadcrumbs

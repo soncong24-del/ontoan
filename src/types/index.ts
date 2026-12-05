@@ -121,6 +121,8 @@ export interface Quiz {
   examFormat?: ExamFormat;
   /** Link YouTube chữa cả đề. Để trống thì không hiện khung video. */
   videoUrl?: string;
+  /** File PDF đính kèm cả đề, đường dẫn /api/media/... */
+  pdfUrl?: string;
 }
 
 export interface QuizSummary {

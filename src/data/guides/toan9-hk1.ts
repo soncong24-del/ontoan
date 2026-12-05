@@ -3,6 +3,9 @@ export type GuideBlock = {
   heading: string;
   body: string;
   figure?: string;
+  /** Ảnh thêm, ngoài figure. Ảnh đầu cũng được ghi vào figure khi lưu từ trang quản trị. */
+  images?: string[];
+  pdfUrl?: string;
   solution?: string;
   answer?: string;
   flag?: string;
@@ -13,8 +16,9 @@ export type StudyGuide = {
   title: string;
   school: string;
   year: string;
-  grade: "9";
+  grade: "9" | "10" | "11" | "12";
   summary: string;
+  pdfUrl?: string;
   blocks: GuideBlock[];
 };
 

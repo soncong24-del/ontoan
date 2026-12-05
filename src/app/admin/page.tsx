@@ -17,24 +17,29 @@ export default async function AdminHomePage() {
   const exams = await listAdminQuizzes();
   return (
     <Shell>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-bold text-[#153565]">Quản trị đề</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5a6173]">
-            Sửa đề, câu hỏi, đáp án, lời giải và link YouTube. Bấm lưu là học sinh thấy ngay, không cần đăng code lại.
-          </p>
-        </div>
-        <div className="flex gap-3">
-          <Link href="/admin/tin-nhan" className="text-sm font-semibold text-[#1482c0]">
-            Tin nhắn
+      <h1 className="text-3xl font-bold text-[#153565]">Quản trị</h1>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5a6173]">
+        Sửa đề, đề cương và bài giảng ngay trên web. Bấm lưu là học sinh thấy, không cần đăng code lại.
+      </p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          ["Đề kiểm tra", "Sửa câu hỏi, đáp án, ảnh và PDF.", "/admin#danh-sach-de"],
+          ["Đề cương", "Sửa mục ôn tập, lời giải và hình.", "/admin/de-cuong"],
+          ["Bài giảng trình chiếu", "Sửa từng slide, công thức và ảnh.", "/admin/bai-giang"],
+          ["Hồ sơ đăng ký", "Đơn giữ chỗ khóa học.", "/admin/dang-ky"],
+          ["Tin nhắn", "Lời nhắn từ khách.", "/admin/tin-nhan"],
+        ].map(([title, text, href]) => (
+          <Link key={href} href={href} className="rounded-2xl border border-[#d0dcf0] bg-white p-4 hover:border-[#1482c0]">
+            <h2 className="font-bold text-[#153565]">{title}</h2>
+            <p className="mt-1 text-sm text-[#5a6173]">{text}</p>
           </Link>
-          <Link href="/admin/dang-ky" className="text-sm font-semibold text-[#1482c0]">
-            Hồ sơ khóa học
-          </Link>
-          <Link href="/admin/de/moi" className="rounded-full bg-[#ff792f] px-4 py-2 text-sm font-semibold text-white">
-            Thêm đề
-          </Link>
-        </div>
+        ))}
+      </div>
+      <div id="danh-sach-de" className="mt-8 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="text-2xl font-bold text-[#153565]">Đề kiểm tra</h2>
+        <Link href="/admin/de/moi" className="rounded-full bg-[#ff792f] px-4 py-2 text-sm font-semibold text-white">
+          Thêm đề
+        </Link>
       </div>
       <ul className="mt-6 divide-y divide-[#e6eef7] overflow-hidden rounded-2xl border border-[#d0dcf0] bg-white">
         {exams.map((item) => (

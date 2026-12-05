@@ -1,3 +1,5 @@
+type SlideMedia = { imageUrl?: string; pdfUrl?: string };
+
 export type SlideCheck = {
   kind: "check";
   title: string;
@@ -7,12 +9,14 @@ export type SlideCheck = {
   feedback: string;
 };
 
-export type Slide =
-  | { kind: "cover"; title: string; text: string }
-  | { kind: "theory"; title: string; points: string[] }
-  | { kind: "example"; title: string; prompt: string; steps: string[] }
-  | SlideCheck
-  | { kind: "summary"; title: string; points: string[] };
+export type Slide = SlideMedia &
+  (
+    | { kind: "cover"; title: string; text: string }
+    | { kind: "theory"; title: string; points: string[] }
+    | { kind: "example"; title: string; prompt: string; steps: string[] }
+    | SlideCheck
+    | { kind: "summary"; title: string; points: string[] }
+  );
 
 export type SlideLesson = {
   slug: string;
@@ -21,6 +25,9 @@ export type SlideLesson = {
   topic: string;
   summary: string;
   youtubeId?: string;
+  /** Số nhỏ hiện trước. Bài có sẵn dùng thứ tự trong mã nguồn. */
+  order?: number;
+  pdfUrl?: string;
   slides: Slide[];
 };
 
@@ -214,8 +221,8 @@ export function getSlideLesson(slug: string) {
   return slideLessons.find((lesson) => lesson.slug === slug);
 }
 
-export function topicsForGrade(grade: SlideLesson["grade"]) {
-  const lessons = slideLessons.filter((lesson) => lesson.grade === grade);
+export function topicsForGrade(grade: SlideLesson["grade"], source: SlideLesson[] = slideLessons) {
+  const lessons = source.filter((lesson) => lesson.grade === grade);
   const topics = new Map<string, SlideLesson[]>();
   for (const lesson of lessons) {
     const list = topics.get(lesson.topic) ?? [];

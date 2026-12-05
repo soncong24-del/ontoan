@@ -34,8 +34,6 @@ npm run build
 | `/bai-giang/trinh-chieu` | Bài giảng dạng slide theo chuyên đề, lớp 9–12 |
 | `/de-cuong/[slug]` | Đề cương ôn tập, không tính giờ |
 | `/kiem-tra/de-12-hoc-ki-1-de-1218` | Đề HK1 Toán 12, mã 1218, THPT Đoàn Thị Điểm |
-
-Thêm một bài trình chiếu: mở `src/data/slides/catalog.ts` và thêm một đối tượng vào `slideLessons`. Mỗi slide có `kind` là `cover`, `theory`, `example`, `check` hoặc `summary`. Đề cương sửa trong `src/data/guides/toan9-hk1.ts`. Trang quản trị đề chưa sửa hai loại này.
 | `/kiem-tra` | Lọc đề theo lớp, mức độ, thời lượng |
 | `/kiem-tra/[slug]` | Làm đề có giờ hoặc không giờ, chấm thang 10, xem lời giải |
 | `/kiem-tra/[slug]?lan=<id>` | Xem lại một lần đã nộp (id lưu trên máy) |
@@ -44,6 +42,14 @@ Thêm một bài trình chiếu: mở `src/data/slides/catalog.ts` và thêm m�
 | `/khoa-hoc/[slug]` | Giáo trình và form giữ chỗ |
 
 Tiến độ, lần làm đề và danh sách giữ chỗ nằm trong `localStorage` của trình duyệt. Xóa dữ liệu trang là mất lịch sử trên máy đó.
+
+Sửa nội dung trên web: đăng nhập tài khoản đúng `ONTOAN_ADMIN_USERNAME`, vào `/admin`.
+
+- Danh sách đề ở `/admin`. Sửa một đề ở `/admin/de/[mã]`.
+- `/admin/de-cuong` sửa đề cương. `/admin/bai-giang` sửa bài giảng trình chiếu.
+- Ảnh JPG, PNG, WEBP được thu nhỏ còn tối đa 1600 điểm ảnh, file gửi lên không quá 4 MB.
+- PDF không quá 20 MB. Học sinh xem từng trang trên web và có nút tải về.
+- Nội dung có sẵn vẫn là bản mặc định. Bản lưu trong quản trị ghi đè lên và hiện ngay. Xóa một mục có sẵn chỉ ẩn nó, không xóa file mã nguồn.
 
 ## Thêm hoặc sửa bài
 

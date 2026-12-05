@@ -1,7 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { RichText } from "@/components/math/rich-text";
 import type { StudyGuide } from "@/data/guides/toan9-hk1";
+
+const PdfViewer = dynamic(() => import("@/components/media/pdf-viewer").then((mod) => mod.PdfViewer), { ssr: false });
 
 export function GuideView({ guide }: { guide: StudyGuide }) {
   return (
@@ -16,16 +19,18 @@ export function GuideView({ guide }: { guide: StudyGuide }) {
           In đề cương
         </button>
       </div>
+      {guide.pdfUrl ? <PdfViewer url={guide.pdfUrl} title={guide.title} /> : null}
       {guide.blocks.map((block) => (
         <section key={block.id} className="rounded-3xl border border-[#d0dcf0] bg-white p-4 shadow-sm sm:p-5">
           <h2 className="text-lg font-bold text-[#153565]">{block.heading}</h2>
           <div className="mt-2 whitespace-pre-wrap text-[16px] leading-7 text-[#1e2f41]">
             <RichText text={block.body} />
           </div>
-          {block.figure ? (
+          {(block.images?.length ? block.images : block.figure ? [block.figure] : []).map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={block.figure} alt="" className="mt-3 max-h-64 w-full max-w-md rounded-xl border border-[#d0dcf0] bg-white object-contain" />
-          ) : null}
+            <img key={src} src={src} alt="" className="mt-3 max-h-64 w-full max-w-md rounded-xl border border-[#d0dcf0] bg-white object-contain" />
+          ))}
+          {block.pdfUrl ? <PdfViewer url={block.pdfUrl} title={block.heading} /> : null}
           {block.flag ? <p className="mt-2 text-sm text-amber-800">{block.flag}</p> : null}
           {block.solution ? (
             <details className="mt-3 rounded-2xl bg-[#f4f8fb] p-3">

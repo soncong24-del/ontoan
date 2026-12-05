@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Breadcrumbs, Shell } from "@/components/site/shell";
 import { topicsForGrade, type SlideLesson } from "@/data/slides/catalog";
+import { listPublicSlideLessons } from "@/lib/server/content";
 import { fitDescription, fitTitle, pageMeta } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMeta({
   title: fitTitle("Bài giảng trình chiếu Toán 9 đến 12"),
@@ -14,7 +18,9 @@ export const metadata: Metadata = pageMeta({
 
 const grades: SlideLesson["grade"][] = ["9", "10", "11", "12"];
 
-export default function SlideCatalogPage() {
+export default async function SlideCatalogPage() {
+  await connection();
+  const lessons = await listPublicSlideLessons();
   return (
     <Shell>
       <Breadcrumbs items={[{ href: "/", label: "Trang chủ" }, { href: "/bai-giang", label: "Bài giảng" }, { label: "Trình chiếu" }]} />
@@ -26,7 +32,7 @@ export default function SlideCatalogPage() {
         {grades.map((grade) => (
           <section key={grade}>
             <h2 className="text-xl font-bold text-[#153565]">Lớp {grade}</h2>
-            {topicsForGrade(grade).map((topic) => (
+            {topicsForGrade(grade, lessons).map((topic) => (
               <div key={topic.title} className="mt-3">
                 <h3 className="text-sm font-semibold text-[#1482c0]">{topic.title}</h3>
                 <ul className="mt-2 grid gap-2">

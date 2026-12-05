@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { RichText } from "@/components/math/rich-text";
 import type { Slide, SlideLesson } from "@/data/slides/catalog";
+
+const PdfViewer = dynamic(() => import("@/components/media/pdf-viewer").then((mod) => mod.PdfViewer), { ssr: false });
 
 export function SlidePlayer({ lesson }: { lesson: SlideLesson }) {
   const slides = lesson.slides;
@@ -131,8 +134,12 @@ export function SlidePlayer({ lesson }: { lesson: SlideLesson }) {
             </button>
           </div>
         ) : (
-          <SlideBody slide={slide} shown={shown} picked={picked} onPick={setPicked} />
+          <>
+            <SlideBody slide={slide} shown={shown} picked={picked} onPick={setPicked} />
+            <SlideMedia slide={slide} />
+          </>
         )}
+        {lesson.pdfUrl ? <PdfViewer url={lesson.pdfUrl} title={lesson.title} /> : null}
       </div>
       <div className={`flex items-center justify-between gap-3 border-t px-4 py-3 ${dark ? "border-white/10" : "border-[#e7f3fb]"}`}>
         <button type="button" className={`rounded-full px-4 py-2 text-sm font-semibold disabled:opacity-40 ${dark ? "bg-white/10" : "bg-[#e7f3fb] text-[#153565]"}`} disabled={index === 0 && shown <= 1} onClick={back}>
@@ -144,6 +151,18 @@ export function SlidePlayer({ lesson }: { lesson: SlideLesson }) {
         </button>
       </div>
     </div>
+  );
+}
+
+function SlideMedia({ slide }: { slide: Slide }) {
+  return (
+    <>
+      {slide.imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={slide.imageUrl} alt="" className="mt-4 max-h-80 w-full rounded-2xl border border-[#d0dcf0] bg-white object-contain" />
+      ) : null}
+      {slide.pdfUrl ? <PdfViewer url={slide.pdfUrl} title={slide.title} /> : null}
+    </>
   );
 }
 

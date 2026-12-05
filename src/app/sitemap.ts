@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { getCourses, getLessons } from "@/data";
-import { getStudyGuides } from "@/data/guides/toan9-hk1";
-import { getSlideLessons } from "@/data/slides/catalog";
+import { listPublicGuides, listPublicSlideLessons } from "@/lib/server/content";
 import { GRADES } from "@/lib/labels";
 import { SITE_URL } from "@/lib/seo";
 import { listPublicQuizzes } from "@/lib/server/exams";
@@ -13,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const now = new Date();
   const quizzes = await listPublicQuizzes();
+  const guides = await listPublicGuides();
+  const slideLessons = await listPublicSlideLessons();
   const fixed = ["/", "/bai-giang", "/kiem-tra", "/khoa-hoc"];
   return [
     ...fixed.map((path) => ({
@@ -26,8 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...quizzes.map((quiz) => ({ url: `${SITE_URL}/kiem-tra/${quiz.slug}`, lastModified: now })),
     ...getCourses().map((course) => ({ url: `${SITE_URL}/khoa-hoc/${course.slug}`, lastModified: now })),
-    ...getStudyGuides().map((guide) => ({ url: `${SITE_URL}/de-cuong/${guide.slug}`, lastModified: now })),
+    ...guides.map((guide) => ({ url: `${SITE_URL}/de-cuong/${guide.slug}`, lastModified: now })),
     { url: `${SITE_URL}/bai-giang/trinh-chieu`, lastModified: now },
-    ...getSlideLessons().map((lesson) => ({ url: `${SITE_URL}/bai-giang/trinh-chieu/${lesson.slug}`, lastModified: now })),
+    ...slideLessons.map((lesson) => ({ url: `${SITE_URL}/bai-giang/trinh-chieu/${lesson.slug}`, lastModified: now })),
   ];
 }

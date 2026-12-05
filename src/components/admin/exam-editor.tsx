@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { ImageField } from "@/components/admin/image-field";
+import { PdfField } from "@/components/admin/pdf-field";
+import { useDraftGuard, useLocalDraft } from "@/components/admin/use-draft";
 import { RichText } from "@/components/math/rich-text";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +42,10 @@ export function ExamEditor({
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
+  const [saved, setSaved] = useState(() => JSON.stringify({ quiz: initial, published: initialPublished }));
+  const dirty = JSON.stringify({ quiz, published }) !== saved;
+  useDraftGuard(dirty);
+  const { draft, clearDraft } = useLocalDraft(`ontoan-draft-exam:${initial.slug || "moi"}`, { quiz, published }, dirty);
 
   function updateQuestion(index: number, next: Question) {
     setQuiz((current) => ({
@@ -62,28 +69,19 @@ export function ExamEditor({
       setError(data.error ?? "Không lưu được.");
       return;
     }
+    setSaved(JSON.stringify({ quiz, published }));
+    clearDraft();
     setMessage("Đã lưu. Học sinh thấy đề này ngay trên trang kiểm tra nếu đang ở trạng thái hiện.");
     if (isNew) router.replace(`/admin/de/${quiz.slug}`);
     router.refresh();
   }
 
   async function remove() {
-    if (!confirm("Ẩn đề này khỏi trang học sinh?")) return;
+    if (!confirm("Xóa đề này khỏi trang học sinh? Đề có sẵn vẫn còn bản gốc trong hệ thống.")) return;
+    clearDraft();
     await fetch(`/api/admin/exams/${quiz.slug}`, { method: "DELETE" });
     router.push("/admin");
     router.refresh();
-  }
-
-  async function upload(index: number, file: File) {
-    const body = new FormData();
-    body.set("file", file);
-    const response = await fetch("/api/admin/media", { method: "POST", body });
-    const data = (await response.json()) as { url?: string; error?: string };
-    if (!response.ok || !data.url) {
-      setError(data.error ?? "Không tải được ảnh.");
-      return;
-    }
-    updateQuestion(index, { ...quiz.questions[index], imageUrl: data.url });
   }
 
   return (
@@ -92,6 +90,12 @@ export function ExamEditor({
         ← Danh sách đề
       </Link>
       <h1 className="text-3xl font-bold text-[#153565]">{isNew ? "Thêm đề" : "Sửa đề"}</h1>
+      {dirty ? <p className="text-sm font-semibold text-amber-800">Có thay đổi chưa bấm Lưu. Bản nháp được giữ trên máy này.</p> : null}
+      {draft && !dirty ? (
+        <button type="button" className="text-sm font-semibold text-[#1482c0]" onClick={() => { setQuiz(draft.quiz); setPublished(draft.published); }}>
+          Khôi phục bản nháp trên máy này
+        </button>
+      ) : null}
       <div className="grid gap-4 rounded-3xl border border-[#d0dcf0] bg-white p-4 md:grid-cols-2">
         <Field label="Tên đề">
           <Input value={quiz.title} onChange={(event) => setQuiz({ ...quiz, title: event.target.value })} />
@@ -141,6 +145,9 @@ export function ExamEditor({
           <input type="checkbox" checked={published} onChange={(event) => setPublished(event.target.checked)} />
           Hiện đề cho học sinh
         </label>
+        <div className="md:col-span-2">
+          <PdfField label="PDF của cả đề" url={quiz.pdfUrl} onChange={(pdfUrl) => setQuiz({ ...quiz, pdfUrl })} onError={setError} />
+        </div>
       </div>
 
       {quiz.questions.map((question, index) => (
@@ -173,23 +180,11 @@ export function ExamEditor({
           <Field label="Video YouTube của câu này">
             <Input value={question.videoUrl ?? ""} onChange={(event) => updateQuestion(index, { ...question, videoUrl: event.target.value })} />
           </Field>
-          <Field label="Ảnh minh họa">
-            <Input value={question.imageUrl ?? ""} placeholder="Dán URL hoặc tải file bên dưới" onChange={(event) => updateQuestion(index, { ...question, imageUrl: event.target.value })} />
-            <input
-              type="file"
-              accept="image/*"
-              className="mt-2 text-sm"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (file) void upload(index, file);
-              }}
-            />
-            {question.imageUrl ? (
-              // Ảnh do giáo viên tải lên, đường dẫn động nên không đi qua trình tối ưu ảnh.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={question.imageUrl} alt="" className="mt-2 max-h-40 rounded-xl" />
-            ) : null}
-          </Field>
+          <ImageField
+            url={question.imageUrl}
+            onError={setError}
+            onChange={(imageUrl) => updateQuestion(index, { ...question, imageUrl })}
+          />
           {question.type === "mcq" ? (
             <div className="space-y-2">
               {question.choices.map((choice) => (
