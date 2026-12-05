@@ -101,9 +101,9 @@ Cách tạo quản trị viên lần đầu:
 
 1. Vào https://ontoan.vn/dang-ky và tạo tài khoản bình thường. Nhớ tên đăng nhập (không dấu).
 2. Trên Netlify, mở site `ontoan-vn` → **Project configuration** → **Environment variables**.
-3. Thêm biến `ONTOAN_ADMIN_USERNAME` với giá trị đúng tên đăng nhập đó, áp dụng cho Production.
-4. Bấm **Trigger deploy** hoặc đẩy một commit để biến có hiệu lực.
-5. Đăng nhập lại. Menu sẽ có **Quản trị**. Mở https://ontoan.vn/admin.
+3. Thêm biến `ONTOAN_ADMIN_USERNAME`. Giá trị là tên đăng nhập, không dấu, không ngoặc kép. Nhiều người thì cách nhau bằng dấu phẩy. Ở phần phạm vi, bật đủ **Builds**, **Functions** và **Runtime**, giống biến `ONTOAN_BLOBS_TOKEN`. Ô giá trị dùng cho **Production** (Live app), không phải một dòng riêng theo tên nhánh.
+4. Bấm **Trigger deploy** để bản production đọc lại biến.
+5. Đăng nhập lại. Nút **Quản trị** hiện trên thanh menu và trong menu của tên đăng nhập. Mở https://ontoan.vn/admin.
 
 Trong quản trị: **Thêm đề**, điền tên, khối, loại đề, số phút, từng câu (trắc nghiệm, đúng/sai 4 ý, hoặc trả lời ngắn), lời giải có `$công thức$`, link YouTube và ảnh. Bấm **Lưu đề**. Học sinh thấy ngay, không cần sửa code. Bỏ chọn **Hiện đề cho học sinh** để ẩn. Đề có sẵn trong code cũng hiện trong danh sách; bấm **Sửa** rồi **Lưu** là bản trên web được dùng thay cho file.
 

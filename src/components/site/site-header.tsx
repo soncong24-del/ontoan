@@ -9,7 +9,8 @@ import { Logo } from "@/components/site/logo";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { GRADES } from "@/lib/labels";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { PublicAccount } from "@/types";
 
 const NAV = [
   { href: "/bai-giang", label: "Bài giảng" },
@@ -25,12 +26,47 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [role, setRole] = useState<PublicAccount["role"] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
+      .then((response) => response.json())
+      .then((data: { user?: PublicAccount | null }) => {
+        if (!cancelled) setRole(data.user?.role ?? null);
+      })
+      .catch(() => {
+        if (!cancelled) setRole(null);
+      });
+    const onAuth = () => {
+      void fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
+        .then((response) => response.json())
+        .then((data: { user?: PublicAccount | null }) => setRole(data.user?.role ?? null))
+        .catch(() => setRole(null));
+    };
+    window.addEventListener("ontoan-auth", onAuth);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("ontoan-auth", onAuth);
+    };
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#d0dcf0] bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
         <Logo />
         <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Chính">
+          {role === "admin" ? (
+            <Link
+              href="/admin"
+              className={cn(
+                "rounded-full px-3 py-2 text-sm font-semibold",
+                isActive(pathname, "/admin") ? "bg-[#fff3ef] text-[#ff792f]" : "text-[#ff792f] hover:bg-[#fff3ef]",
+              )}
+            >
+              Quản trị
+            </Link>
+          ) : null}
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -66,6 +102,11 @@ export function SiteHeader() {
                 <SheetTitle>Ôn Toán</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label="Menu di động">
+                {role === "admin" ? (
+                  <Link href="/admin" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-semibold text-[#ff792f] hover:bg-[#fff3ef]">
+                    Quản trị
+                  </Link>
+                ) : null}
                 {NAV.map((item) => (
                   <Link
                     key={item.href}

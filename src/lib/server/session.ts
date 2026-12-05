@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { promotedRole } from "@/lib/server/admin-role";
 import { readDatabase, updateDatabase, type AccountRecord } from "@/lib/server/db";
 import type { PublicAccount } from "@/types";
 
@@ -42,12 +43,6 @@ export function toPublic(user: AccountRecord): PublicAccount {
     email: user.email,
     role: user.role,
   };
-}
-
-function promotedRole(username: string, role: AccountRecord["role"]): AccountRecord["role"] {
-  const adminName = process.env.ONTOAN_ADMIN_USERNAME?.trim().toLowerCase();
-  if (adminName && username.toLowerCase() === adminName) return "admin";
-  return role;
 }
 
 export async function createSession(user: AccountRecord): Promise<void> {

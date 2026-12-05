@@ -58,7 +58,12 @@ export function AccountMenu() {
   }
 
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative flex items-center gap-2">
+      {user.role === "admin" ? (
+        <Link href="/admin" className="rounded-full bg-[#fff3ef] px-3 py-2 text-sm font-semibold text-[#ff792f]">
+          Quản trị
+        </Link>
+      ) : null}
       <button
         type="button"
         className="max-w-40 truncate rounded-full bg-[#e7f3fb] px-3 py-2 text-sm font-semibold text-[#153565]"
