@@ -69,6 +69,48 @@ f) Quy đồng $12$: $3(x-1)-12>4(x+1)+96$, $3x-15>4x+100$, $x<-115$.`,
       flag: "Ý d trên ảnh hơi nhòe ở tử thức; đã chép theo chữ in đọc được.",
     },
     {
+      id: "b3",
+      heading: "Bài 3. Rút gọn và xét biểu thức A",
+      body: String.raw`Cho $A=\dfrac{\sqrt{x+1}}{\sqrt{x-1}}+\dfrac{\sqrt{x-1}}{\sqrt{x+1}}-\dfrac{3\sqrt{x+1}}{x-1}$ với $x\ge 0$, $x\neq 1$.
+a) Chứng minh $A=\dfrac{2\sqrt{x-1}}{\sqrt{x+1}}$.
+b) Tìm $x$ để $A=-\dfrac{1}{2}$.
+c) Tính $A$ khi $x=4-2\sqrt{3}$.
+d) Tìm $x$ để $A<1$.
+e) Tìm $x$ nguyên để $A$ nguyên.
+f) Tìm $x$ để $A$ có giá trị nhỏ nhất.`,
+      solution: String.raw`Điều kiện $x>1$. Đặt $t=\sqrt{\dfrac{x-1}{x+1}}$, $0<t<1$. Biểu thức quy về một hàm theo $t$ sau khi trục mẫu. Các ý b, d, e, f giải trên $x>1$.`,
+      flag: "Chữ in của Bài 3 đọc được. Lời giải từng ý để ở dạng hướng dẫn, chưa triển khai hết sáu câu.",
+    },
+    {
+      id: "b8",
+      heading: "Bài 8. Ô tô đi và về",
+      body: "Một ô tô xuất phát từ tỉnh A và đi đến tỉnh B với vận tốc 55 km/h. Sau khi đến B, ô tô quay trở về tỉnh A với vận tốc 40 km/h. Tính thời gian của ô tô lúc đi và lúc về, biết tổng thời gian cả đi lẫn về là 9,5 giờ.",
+      solution: "Gọi quãng đường là d km. d/55 + d/40 = 9,5 nên d = 220. Thời gian đi là 4 giờ, thời gian về là 5,5 giờ.",
+      answer: "Đi 4 giờ, về 5,5 giờ.",
+    },
+    {
+      id: "b9",
+      heading: "Bài 9. Tam giác vuông",
+      body: "Cho một tam giác vuông. Nếu tăng mỗi cạnh góc vuông lên 2 cm thì diện tích tăng 17 cm². Nếu giảm cạnh góc vuông thứ nhất đi 3 cm, cạnh còn lại giảm đi 1 cm thì diện tích giảm 11 cm². Tìm độ dài hai cạnh góc vuông.",
+      solution: "Gọi hai cạnh là a, b. Điều kiện thứ nhất cho a+b=15. Điều kiện thứ hai cho a+3b=25. Suy ra b=5, a=10.",
+      answer: "10 cm và 5 cm.",
+    },
+    {
+      id: "b10",
+      heading: "Bài 10. Tiền thưởng",
+      body: "Một xí nghiệp dự định chia đều 12 600 000 đồng để thưởng cho các công nhân tham gia hội thao nhân ngày thành lập. Khi đến ngày hội thao, chỉ có 80% số công nhân tham gia, vì thế mỗi người tham gia được nhận thêm 105 000 đồng. Tính số công nhân dự định chia lúc đầu.",
+      solution: "Tổng tiền không đổi. Khi chỉ còn 80% số người, mỗi suất tăng thêm một phần tư suất ban đầu. Suất ban đầu là 420 000 đồng, số người là 12 600 000 / 420 000 = 30.",
+      answer: "30 người.",
+    },
+    {
+      id: "b13",
+      heading: "Bài 13. Tiền gửi tiết kiệm",
+      body: "Cô Nga gửi tiền tiết kiệm kỳ hạn 12 tháng, lãi suất 6,5%/năm. Cô Nga dự tính tổng số tiền nhận được sau 12 tháng không dưới 320 000 000 đồng. Hỏi số tiền ít nhất cô Nga phải gửi (làm tròn đến đơn vị nghìn đồng).",
+      solution: "Tính lãi đơn một năm: số tiền gửi P thỏa P × 1,065 ≥ 320 000 000. P ≥ 300 469 484, làm tròn lên đến nghìn đồng để vẫn đủ điều kiện là 300 470 000 đồng.",
+      answer: "300 470 000 đồng.",
+      flag: "Lời giải dùng lãi đơn cả năm, đúng kiểu bài lớp 9. Nếu ngân hàng tính lãi kép theo tháng thì số tiền gửi sẽ khác.",
+    },
+    {
       id: "b14",
       heading: "Bài 14. Tàu ngầm",
       body: String.raw`Một chiếc tàu ngầm đang ở trên mặt biển bắt đầu lặn xuống, đường đi chuyển tạo với mặt nước một góc $20^\circ$. Hỏi khi đạt độ sâu $300\,\mathrm{m}$ so với mặt nước biển thì quãng đường tàu đã di chuyển dài bao nhiêu mét (làm tròn kết quả đến hàng đơn vị)?`,
