@@ -7,6 +7,9 @@ import { fitDescription, fitTitle, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getStudyGuides().map((guide) => ({ slug: guide.slug }));
 }
