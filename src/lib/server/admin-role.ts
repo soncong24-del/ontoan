@@ -35,11 +35,3 @@ export function promotedRole(username: string, role: AccountRecord["role"]): Acc
   if (isConfiguredAdmin(username)) return "admin";
   return role;
 }
-
-/** Chỉ báo có/không. Không trả về nội dung biến môi trường. */
-export function adminEnvStatus(username?: string | null): { adminEnvPresent: boolean; matchesCurrentUser: boolean } {
-  return {
-    adminEnvPresent: adminUsernames().length > 0,
-    matchesCurrentUser: Boolean(username) && isConfiguredAdmin(username ?? ""),
-  };
-}
