@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" font-family="Be Vietnam Pro, Arial, sans-serif">
+  <rect width="320" height="220" fill="#fff"/>
+  <line x1="20" y1="170" x2="280" y2="170" stroke="#1482c0" stroke-width="3"/>
+  <rect x="168" y="40" width="24" height="130" fill="#e7f3fb" stroke="#153565"/>
+  <line x1="180" y1="40" x2="40" y2="170" stroke="#ff792f" stroke-width="2"/>
+  <text x="172" y="32" fill="#153565" font-size="16">A</text>
+  <text x="186" y="186" fill="#153565" font-size="16">H</text>
+  <text x="28" y="186" fill="#153565" font-size="16">B</text>
+  <text x="196" y="110" fill="#5a6173" font-size="14">45 m</text>
+  <text x="150" y="58" fill="#ff792f" font-size="16">36°</text>
+</svg>

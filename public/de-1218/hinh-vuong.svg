@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" font-family="Be Vietnam Pro, Arial, sans-serif">
+  <rect width="360" height="360" fill="#fff"/>
+  <polygon points="40,40 300,40 300,300 40,300" fill="none" stroke="#153565" stroke-width="2"/>
+  <polygon points="130,40 300,160 180,300 40,130" fill="#f4f8fb" stroke="#ff792f" stroke-width="2"/>
+  <g font-size="16" fill="#153565" font-weight="700">
+    <text x="24" y="34">A</text>
+    <text x="304" y="34">B</text>
+    <text x="304" y="318">C</text>
+    <text x="22" y="318">D</text>
+    <text x="118" y="32">N</text>
+    <text x="308" y="156">P</text>
+    <text x="168" y="318">Q</text>
+    <text x="22" y="134">M</text>
+  </g>
+  <g font-size="14" fill="#5a6173">
+    <text x="70" y="28">3 cm</text>
+    <text x="190" y="28">7 cm</text>
+    <text x="308" y="100">4 cm</text>
+    <text x="308" y="230">6 cm</text>
+  </g>
+</svg>

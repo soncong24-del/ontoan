@@ -31,6 +31,11 @@ npm run build
 | `/lop/9` … `/lop/12` | Một khối: bài giảng, đề, huy hiệu trên máy này |
 | `/bai-giang` | Lọc bài theo lớp, chủ đề, từ khóa (gõ không dấu cũng được) |
 | `/bai-giang/[slug]` | Bài học, công thức KaTeX, ví dụ mở lời giải, luyện nhanh |
+| `/bai-giang/trinh-chieu` | Bài giảng dạng slide theo chuyên đề, lớp 9–12 |
+| `/de-cuong/[slug]` | Đề cương ôn tập, không tính giờ |
+| `/kiem-tra/de-12-hoc-ki-1-de-1218` | Đề HK1 Toán 12, mã 1218, THPT Đoàn Thị Điểm |
+
+Thêm một bài trình chiếu: mở `src/data/slides/catalog.ts` và thêm một đối tượng vào `slideLessons`. Mỗi slide có `kind` là `cover`, `theory`, `example`, `check` hoặc `summary`. Đề cương sửa trong `src/data/guides/toan9-hk1.ts`. Trang quản trị đề chưa sửa hai loại này.
 | `/kiem-tra` | Lọc đề theo lớp, mức độ, thời lượng |
 | `/kiem-tra/[slug]` | Làm đề có giờ hoặc không giờ, chấm thang 10, xem lời giải |
 | `/kiem-tra/[slug]?lan=<id>` | Xem lại một lần đã nộp (id lưu trên máy) |

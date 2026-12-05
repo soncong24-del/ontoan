@@ -54,7 +54,12 @@ export default async function GradePage({ params }: Props) {
         <a href="#de-kiem-tra" className="rounded-full bg-[#fff3ef] px-3 py-1 text-[#ff792f]">Đề kiểm tra</a>
       </div>
       <div className="mt-6">
-        <GradeHub lessons={lessons} quizzes={quizzes} />
+        <GradeHub
+        lessons={lessons}
+        quizzes={quizzes}
+        guideHref={level === "9" ? "/de-cuong/de-cuong-hk1-toan-9-chu-van-an-2026" : undefined}
+        guideTitle={level === "9" ? "Đề cương ôn tập HK1 Toán 9 THCS Chu Văn An 2026–2027" : undefined}
+      />
       </div>
     </Shell>
   );

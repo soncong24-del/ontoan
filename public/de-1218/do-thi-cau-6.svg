@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="Be Vietnam Pro, Arial, sans-serif">
+  <rect width="420" height="300" fill="#fff"/>
+  <g stroke="#e6eef7">
+    <path d="M30 30 H390 M30 70 H390 M30 110 H390 M30 150 H390 M30 190 H390 M30 230 H390 M30 270 H390"/>
+    <path d="M50 16 V290 M90 16 V290 M130 16 V290 M170 16 V290 M210 16 V290 M250 16 V290 M290 16 V290 M330 16 V290 M370 16 V290"/>
+  </g>
+  <!-- origin (210,150), 40px=1. Curve y=x^3-3x^2+2: max (0,2), min (2,-2) -->
+  <line x1="24" y1="150" x2="400" y2="150" stroke="#153565" stroke-width="1.5"/>
+  <line x1="210" y1="12" x2="210" y2="292" stroke="#153565" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#ff792f" stroke-width="2.6" points="90,250 110,210 130,180 150,158 170,140 190,78 210,70 230,86 250,120 270,168 290,230 310,150 330,40 350,16"/>
+  <circle cx="210" cy="70" r="3.5" fill="#153565"/>
+  <circle cx="290" cy="230" r="3.5" fill="#153565"/>
+  <g font-size="14" fill="#153565">
+    <text x="392" y="144">x</text>
+    <text x="216" y="16">y</text>
+    <text x="214" y="166">O</text>
+    <text x="162" y="166">−1</text>
+    <text x="122" y="166">−2</text>
+    <text x="82" y="166">−3</text>
+    <text x="246" y="166">1</text>
+    <text x="286" y="166">2</text>
+    <text x="326" y="166">3</text>
+    <text x="188" y="66">2</text>
+    <text x="188" y="234">−2</text>
+  </g>
+</svg>

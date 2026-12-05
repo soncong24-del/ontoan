@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" font-family="Be Vietnam Pro, Arial, sans-serif">
+  <rect width="240" height="240" fill="#fff"/>
+  <rect x="30" y="30" width="180" height="180" fill="#f4f8fb" stroke="#153565" stroke-width="2"/>
+  <path d="M30 30 A180 180 0 0 1 210 210" fill="none" stroke="#1482c0" stroke-width="2"/>
+  <path d="M210 30 A180 180 0 0 1 30 210" fill="none" stroke="#ff792f" stroke-width="2"/>
+  <text x="96" y="24" fill="#5a6173" font-size="14">30 cm</text>
+</svg>

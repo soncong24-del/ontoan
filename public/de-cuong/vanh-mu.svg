@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" font-family="Be Vietnam Pro, Arial, sans-serif">
+  <rect width="280" height="200" fill="#fff"/>
+  <ellipse cx="140" cy="110" rx="110" ry="36" fill="#f4f8fb" stroke="#153565" stroke-width="2"/>
+  <ellipse cx="140" cy="110" rx="48" ry="16" fill="#fff" stroke="#1482c0" stroke-width="2"/>
+  <text x="150" y="40" fill="#153565" font-size="14">đường kính 35 cm</text>
+  <text x="168" y="108" fill="#ff792f" font-size="14">10 cm</text>
+</svg>

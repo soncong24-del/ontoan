@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" font-family="Be Vietnam Pro, Arial, sans-serif">
+  <rect width="420" height="320" fill="#fff"/>
+  <g stroke="#e6eef7">
+    <path d="M40 20 H400 M40 60 H400 M40 100 H400 M40 140 H400 M40 180 H400 M40 220 H400 M40 260 H400 M40 300 H400"/>
+    <path d="M60 10 V310 M100 10 V310 M140 10 V310 M180 10 V310 M220 10 V310 M260 10 V310 M300 10 V310 M340 10 V310 M380 10 V310"/>
+  </g>
+  <!-- origin (220,180), 40px = 1 unit. y = -x^3+3x^2-4 -->
+  <line x1="30" y1="180" x2="400" y2="180" stroke="#153565" stroke-width="1.5"/>
+  <line x1="220" y1="16" x2="220" y2="308" stroke="#153565" stroke-width="1.5"/>
+  <path d="M100 20 C 140 40, 160 120, 180 180 C 190 230, 210 300, 220 340" fill="none" stroke="none"/>
+  <polyline fill="none" stroke="#ff792f" stroke-width="2.6" points="108,36 124,70 140,108 156,142 172,168 180,180 196,214 212,252 220,300"/>
+  <polyline fill="none" stroke="#ff792f" stroke-width="2.6" points="220,300 236,250 252,210 268,188 284,180 300,188 316,220 332,270 348,310"/>
+  <circle cx="180" cy="180" r="3.5" fill="#153565"/>
+  <circle cx="220" cy="300" r="3.5" fill="#153565"/>
+  <circle cx="300" cy="180" r="3.5" fill="#153565"/>
+  <g font-size="14" fill="#153565">
+    <text x="392" y="174">x</text>
+    <text x="226" y="18">y</text>
+    <text x="224" y="196">O</text>
+    <text x="168" y="196">−1</text>
+    <text x="252" y="196">1</text>
+    <text x="292" y="196">2</text>
+    <text x="332" y="196">3</text>
+    <text x="196" y="144">1</text>
+    <text x="196" y="304">−4</text>
+  </g>
+</svg>

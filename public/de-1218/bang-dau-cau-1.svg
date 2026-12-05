@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" font-family="Be Vietnam Pro, Arial, sans-serif">
+  <rect width="720" height="120" fill="#fff"/>
+  <g stroke="#153565" fill="none">
+    <rect x="8" y="12" width="704" height="44"/>
+    <rect x="8" y="56" width="704" height="48"/>
+    <path d="M96 12 V104 M184 12 V104 M272 12 V104 M360 12 V104 M448 12 V104 M536 12 V104 M624 12 V104"/>
+  </g>
+  <g fill="#153565" font-size="18" text-anchor="middle">
+    <text x="52" y="40">x</text>
+    <text x="140" y="40">−∞</text>
+    <text x="316" y="40">−5</text>
+    <text x="492" y="40">−1</text>
+    <text x="668" y="40">+∞</text>
+    <text x="52" y="86">f'(x)</text>
+    <text x="228" y="86">−</text>
+    <text x="316" y="86">0</text>
+    <text x="404" y="86">+</text>
+    <text x="492" y="86">0</text>
+    <text x="580" y="86">−</text>
+  </g>
+</svg>

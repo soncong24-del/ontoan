@@ -11,9 +11,13 @@ import type { LessonSummary, QuizSummary } from "@/types";
 export function GradeHub({
   lessons,
   quizzes,
+  guideHref,
+  guideTitle,
 }: {
   lessons: LessonSummary[];
   quizzes: QuizSummary[];
+  guideHref?: string;
+  guideTitle?: string;
 }) {
   const progress = useLessonProgressList();
   const attempts = useQuizAttempts();
@@ -41,6 +45,15 @@ export function GradeHub({
         </p>
       </section>
 
+      {guideHref && guideTitle ? (
+        <section>
+          <h2 className="text-2xl font-bold text-[#153565]">Đề cương</h2>
+          <Link href={guideHref} className="mt-4 block rounded-2xl border border-[#d0dcf0] bg-white p-4 hover:border-[#1482c0]">
+            <p className="text-xs font-semibold text-[#ff792f]">Tài liệu ôn tập, không tính giờ</p>
+            <h3 className="mt-1 font-bold text-[#153565]">{guideTitle}</h3>
+          </Link>
+        </section>
+      ) : null}
       <section id="bai-giang">
         <div className="flex items-end justify-between gap-3">
           <h2 className="text-2xl font-bold text-[#153565]">Bài giảng</h2>
